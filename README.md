@@ -1,10 +1,40 @@
-# KALĀ — Three Journeys Through Indian Art
+<div align="center">
 
-**कला · Kalā** means *art*. **काल · Kāla** means *time*. This project brings the two together: three interactive websites that explore Indian art **in time**, **across the land**, and **where two painting traditions meet**.
+# 🪔 KALĀ
+
+### कला means *art*. काल means *time*. *Walk through five thousand years of both.*
+
+**Three interactive websites about Indian art: a walk through time, a map of where it was born, and an original painting where two traditions meet.**
+
+<br>
+
+![HTML](https://img.shields.io/badge/HTML_%C2%B7_CSS_%C2%B7_JS-No_framework-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![GSAP](https://img.shields.io/badge/GSAP-Motion-0AE448?style=for-the-badge&logo=greensock&logoColor=black)
+![D3](https://img.shields.io/badge/D3-Map-F9A03C?style=for-the-badge&logo=d3dotjs&logoColor=white)
+![Photos](https://img.shields.io/badge/67_photos-Openly_licensed-b8892b?style=for-the-badge)
+![Vercel](https://img.shields.io/badge/Vercel-Live-111111?style=for-the-badge&logo=vercel&logoColor=white)
+
+<br>
+
+<img src="docs/screenshots/01-home.jpg" width="92%" alt="KALĀ home page: a dark museum lit in gold">
+
+<br>
 
 **Live site → [kala-indianart.vercel.app](https://kala-indianart.vercel.app)**
 
-![KALĀ home page](docs/screenshots/01-home.jpg)
+<br>
+
+[How it fits together](#how) · [Kāla](#kala) · [Deśa](#desa) · [Saṅgam](#sangam) · [Under the hood](#hood) · [Run it](#run) · [Credits](#credits)
+
+</div>
+
+---
+
+## 📌 At a glance
+
+| Eras | Artifacts | Places | Trails | Photos | 3D museum scans |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| **10** | **28** | **35** | **4** | **67**, all 2048 px or larger | **4** |
 
 Everything is hand-built in plain HTML, CSS and JavaScript (no framework, no templates) and shares one design language: a dark museum lit in gold. Pick a journey from the home page, or jump straight in:
 
@@ -16,9 +46,25 @@ Everything is hand-built in plain HTML, CSS and JavaScript (no framework, no tem
 
 ![The three journeys](docs/screenshots/02-journeys.jpg)
 
+<a id="how"></a>
+
+## 🧭 How it fits together
+
+```mermaid
+flowchart LR
+    H[🏠 Home] --> T[⏳ Kāla<br/>28 artifacts<br/>across 10 eras]
+    H --> M[🗺️ Deśa<br/>35 places,<br/>4 trails]
+    H --> F[🎨 Saṅgam<br/>one artwork,<br/>two traditions]
+    M -->|places link to<br/>their artifacts| T
+    F --> S[Fusion studio:<br/>make your own]
+    S --> P[Save as a picture]
+```
+
 ---
 
-## i. Kāla: an interactive timeline
+<a id="kala"></a>
+
+## ⏳ i. Kāla: an interactive timeline
 
 Scroll, and the page turns into a horizontal walk through ten halls, from the **Indus cities** (c. 3300 BCE) to the **modern age** (c. 1950): the Dancing Girl of Mohenjo-daro, the Lion Capital of Ashoka, Ajanta's Padmapani, the Chola Nataraja, Mughal and Pahari painting, Ravi Varma, Amrita Sher-Gil and Ramkinkar Baij's *Santhal Family*.
 
@@ -32,7 +78,9 @@ Scroll, and the page turns into a horizontal walk through ten halls, from the **
 |---|---|
 | ![Timeline](docs/screenshots/03-timeline.jpg) | ![Artifact detail](docs/screenshots/04-artifact.jpg) |
 
-## ii. Deśa: an atlas of Indian art
+<a id="desa"></a>
+
+## 🗺️ ii. Deśa: an atlas of Indian art
 
 A custom SVG map of India drawn from **official Survey of India boundaries** and projected with a Lambert conformal conic projection, marking 35 places across 16 states and union territories, from the Bhimbetka rock shelters to Santiniketan.
 
@@ -45,7 +93,9 @@ A custom SVG map of India drawn from **official Survey of India boundaries** and
 |---|---|
 | ![Trail of influence](docs/screenshots/05-map-trail.jpg) | ![Place detail](docs/screenshots/06-map-place.jpg) |
 
-## iii. Saṅgam: where Warli meets Kalamkari
+<a id="sangam"></a>
+
+## 🎨 iii. Saṅgam: where Warli meets Kalamkari
 
 *Saṅgam* is the meeting of rivers. Here, the rice-white geometry of **Warli** painting (Maharashtra) meets the kalam-drawn line and natural dyes of **Kalamkari** (Andhra Pradesh) in an original artwork, **"The Tree of Life and the Tarpa Dance"**.
 
@@ -61,7 +111,9 @@ A custom SVG map of India drawn from **official Survey of India boundaries** and
 
 ---
 
-## Under the hood
+<a id="hood"></a>
+
+## ⚙️ Under the hood
 
 - **No framework:** hand-written HTML, CSS and vanilla JavaScript.
 - **Motion:** [GSAP](https://gsap.com) (ScrollTrigger, SplitText, Flip, CustomEase) and [Lenis](https://lenis.darkroom.engineering) smooth scrolling. The loader, page transitions, custom cursor and magnetic buttons are all custom.
@@ -78,7 +130,9 @@ A custom SVG map of India drawn from **official Survey of India boundaries** and
 - **Sound:** an optional tanpura drone synthesised live with the Web Audio API. No audio files are used.
 - **Works offline:** every library, font and image is bundled locally, so the folder runs without internet. Only the 3D scans need a connection.
 
-## Run it locally
+<a id="run"></a>
+
+## 🚀 Run it locally
 
 Any static file server works. The repo includes a small no-cache one:
 
@@ -89,7 +143,7 @@ python tools/devserver.py 5174
 
 `tools/bust.py` adds cache-busting version strings to the CSS/JS links before a deploy. `vercel.json` holds the caching headers used on Vercel.
 
-## Project structure
+## 🗂️ Project structure
 
 ```
 index.html            home page: the three journeys
@@ -107,7 +161,9 @@ docs/screenshots/     images used in this README
 tools/                dev server and cache-busting script
 ```
 
-## Sources & credits
+<a id="credits"></a>
+
+## 🙏 Sources & credits
 
 - **Photographs:** 67 images from [Wikimedia Commons](https://commons.wikimedia.org) under public-domain or Creative Commons licences. Each was checked to be at least 2048 px on its long edge and sharp at full size. Photographer and licence appear with every image and on the [credits page](https://kala-indianart.vercel.app/credits/index.html).
 - **3D scans:** embedded from Sketchfab. The Cleveland Museum of Art (CC0), Minneapolis Institute of Art (CC0), a British Museum scan and the Didarganj Yakshi scan.
@@ -115,7 +171,7 @@ tools/                dev server and cache-busting script
 - **Typefaces:** Cormorant Garamond, Manrope and Noto Serif (Devanagari, Tamil, Telugu, Bengali), all under the SIL Open Font License.
 - **Text:** written by the team from museum catalogue records and standard art-history references.
 
-## Team
+## 👥 Team
 
 **Kavin Krish Vijay** · **Tanay Krishnan** · **Ryan Fernandes** · **Prithvi Chauhan**
 
